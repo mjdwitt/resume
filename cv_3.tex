@@ -1,0 +1,224 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Freeman Curriculum Vitae
+% XeLaTeX Template
+% Version 2.0 (19/3/2018)
+%
+% This template originates from:
+% http://www.LaTeXTemplates.com
+%
+% Authors:
+% Vel (vel@LaTeXTemplates.com)
+% Alessandro Plasmati
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%!TEX program = xelatex
+% NOTICE: This template must be compiled with XeLaTeX, the line above should
+% ensure this happens automatically but if it doesn't you will need to specify 
+% XeLaTeX as the engine in your editor or script
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[12pt]{article} % Font size, can be: 10pt, 11pt or 12pt
+
+\input{structure.tex} % Include the file that specifies the document structure
+
+% Headers and footers can be added with the \lhead{} \rhead{} \lfoot{} \rfoot{} commands
+% Example right footer:
+%\rfoot{\color{headings}{\sffamily Last update: \today. Typeset with Xe\LaTeX}}
+
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	NAME AND CURRICULUM VITAE TEXT
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+{
+  \centering % Centre text
+  {\sffamily\Huge Michael DeWitt} \\
+  \medskip % Your name
+}
+
+\bigskip
+
+\begin{paracol}{2} % Begin the multi-column environment
+
+%----------------------------------------------------------------------------------------
+%	WORK EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\section{Work Experience}
+
+% Blank \workposition command to add another job:
+
+%\workposition{} % Duration
+%{} % FT/PT (full time or part time)
+%{} % Employer
+%{} % Job title
+%{} % Description
+
+% All 5 parameters must be supplied but any can be empty if you don't need them
+
+%------------------------------------------------
+
+\workposition{Oct 2021 -- present}
+{Remote}
+{DigitalOcean}
+{Senior Software Engineer}
+{
+Building hypervisor management systems for DigitalOcean's cloud compute product stack using Go-lang.
+}
+
+\workposition{Mar 2020 -- Sept 2021}
+{Remote}
+{Fathom Health}
+{Senior Software Engineer}
+{
+Built infrastructure and data heuristics for a data pipeline that translates unstructured doctors notes into billable insurance diagnostic and procedure codes. Oversaw design of testing approaches and infrastructure automation.
+}
+
+\workposition{Feb 2019 -- Dec 2019}
+{Seattle, WA}
+{Dropbox}
+{Software Engineer}
+{
+Worked on desktop client team to help complete an extraction and rewrite of the client's synchronization engine. This rewrite involved extracting the old sync engine from decade-old python into a new, isolated unit written in Rust that enabled use of new operating system features in Windows and macOS.
+}
+
+\workposition{Feb 2015 -- Feb 2019}
+{Seattle, WA}
+{Qumulo, Inc.}
+{Member of Technical Staff}
+{
+Qumulo builds a high-performance / high-reliability distributed, scale-out filesystem from scratch using C, Rust, and Python. In my time there, I
+\begin{itemize}
+    \item Worked with product and early customers to design and build Qumulo's first cloud product
+    \item Helped build an at-rest data protection system using erasure coding to reduce disk overhead and increase fault tolerance
+\end{itemize}
+}
+
+%------------------------------------------------
+
+%\workposition{May -- Aug 2014} % Duration
+%{San Francisco, CA} % FT/PT (full time or part time)
+%{Rdio} % Employer
+%{Software Engineering Intern} % Job title
+%{Rdio, now defunct, was a  music streaming service similar to Spotify.}  % Description
+
+%------------------------------------------------
+
+%\workposition{May -- Aug 2013} % Duration
+%{Chicago, IL} % FT/PT (full time or part time)
+%{Enova Financial} % Employer
+%{Software Engineering Intern} % Job title
+%{Enova is a consumer lending platform. I worked on a lead-acquisition API for their core Ruby on Rails application.} % Description
+
+%------------------------------------------------
+
+\vspace{-\baselineskip} % Standardise the whitespace after this section and before the next (the custom command adds too much otherwise)
+
+%----------------------------------------------------------------------------------------
+
+\switchcolumn % Switch to the next paracol column
+
+%----------------------------------------------------------------------------------------
+%	COLOURED CONTACT DETAILS BOX
+%----------------------------------------------------------------------------------------
+
+\parbox[top][0.12\textheight][c]{\linewidth}{ % Parbox to hold the colour box; fixed height to match the name/CV text to the left, centred vertically and full line width
+	\colorbox{shade}{ % Create the coloured box
+		\begin{supertabular}{p{0.05\linewidth}|p{0.775\linewidth}} % Start a table with two columns, the table will ensure everything is aligned
+			\raisebox{-1pt}{\faHome} & Seattle, WA, USA \\ % Address
+			\raisebox{-1pt}{\faPhone} & +1 (812) 315-9329 \\ % Phone number
+			\raisebox{0pt}{\small\faEnvelope} & \href{mailto:michael@dewitt.io}{michael@dewitt.io} \\ % Email address
+			%\raisebox{-1pt}{\small\faDesktop} & \href{https://www.example.com}{https://www.example.com} \\ % Website
+			%\raisebox{-1pt}{\faGithub} & \href{https://github.com/username}{https://github.com/username} \\ % GitHub profile
+			%\raisebox{-1pt}{\faLinkedinSquare} & \href{https://www.linkedin.com/in/username}{https://www.linkedin.com/in/username} \\ % LinkedIn profile
+			% See fontawesome.pdf in the fonts folder for all icons you can use
+		\end{supertabular}
+	}
+}
+
+\bigskip
+
+%----------------------------------------------------------------------------------------
+%	OBJECTIVE
+%----------------------------------------------------------------------------------------
+
+\section{Objective}
+
+Fully remote software engineer seeking a highly collaborative team building distributed systems products.
+
+\bigskip
+
+%----------------------------------------------------------------------------------------
+%	SKILLS DESCRIPTION
+%----------------------------------------------------------------------------------------
+
+\section{Skills}
+
+\longformdescription{Languages}{rust, go, python, c}
+
+\longformdescription{Platforms}{digitalocean, gcp, aws, k8s, linux}
+
+\longformdescription{Programming Tools}{git, gdb, vim, tmux, fish}
+
+\longformdescription{People Tools}{agile/scrum, pair programming}
+
+\bigskip
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+
+\section{Education} 
+
+% Blank \educationentry{} command to add another degree:
+
+%\educationentry{} % Duration
+%{} % Degree
+%{} % Honours, achievements or distinctions (e.g. first class honours)
+%{} % Department
+%{} % Institution
+
+% All 5 parameters must be supplied but any can be empty if you don't need them
+
+\begin{supertabular}{rl} % Start a table with two columns, the table will ensure everything is aligned
+
+\educationentry{December 2014}
+{Bachelor of Science}
+{Computer Science}
+{Indiana University}
+{Bloomington, IN}
+
+\end{supertabular}
+
+\bigskip
+
+%----------------------------------------------------------------------------------------
+
+\section{Interests}
+
+\begin{enumerate}[\null]
+
+\item low-level programming
+\item distributed systems
+\item mentoring junior engineers
+\item pair programming
+
+\end{enumerate}
+
+
+%----------------------------------------------------------------------------------------
+
+
+\end{paracol}
+
+\end{document}
