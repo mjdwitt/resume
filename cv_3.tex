@@ -73,7 +73,14 @@
 {DigitalOcean}
 {Senior Software Engineer}
 {
-Building hypervisor management systems for DigitalOcean's cloud compute product stack using Go-lang.
+Core maintainer of \texttt{hvd} (Go hypervisor daemon) and \texttt{hyperkraken} (VM location proxy), managing the full VM lifecycle across tens of thousands of VMs in 12--15 datacenters.
+\begin{itemize}
+    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating across compute, storage, network, and kernel teams. Addresses rapid NVMe cost inflation (\textasciitilde\$20k\textrightarrow\$55k/server); GA mid-2026.
+    \item \textbf{Designed VM rehydration}, cutting hypervisor crash recovery from 2+ hours to under 5 minutes and enabling 99.9\% Droplet uptime guarantees. Designed novel distributed synchronization to prevent split-brain during crash recovery.
+    \item \textbf{Modernized VM migration event handling} (live, offline, resize, rehydration), replacing legacy Perl implementations with atomic, idempotent Go, becoming the team's primary domain expert in this area.
+    \item \textbf{Eliminated data-loss race conditions} in \texttt{hyperkraken}'s location proxying layer, preventing several potential incidents per month.
+    \item Formally mentored a junior engineer to senior promotion.
+\end{itemize}
 }
 
 \workposition{Mar 2020 -- Sept 2021}
