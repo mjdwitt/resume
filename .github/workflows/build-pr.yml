@@ -35,10 +35,10 @@ jobs:
         run: |
           mv cv_3.pdf resume.pdf
           PR=${{ github.event.pull_request.number }}
-          TAG="draft-${PR}-$(date +%Y-%m-%d)"
+          TAG="draft-${PR}"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
           gh release create "$TAG" resume.pdf \
-            --title "PR #${PR} draft $(date +%Y-%m-%d)" \
+            --title "PR #${PR} draft" \
             --notes "Built from ${{ github.event.pull_request.head.sha }}" \
             --draft

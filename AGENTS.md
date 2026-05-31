@@ -4,7 +4,7 @@
 
 After pushing commits to a PR or opening a new one:
 1. Call `subscribe_pr_activity` for the PR so CI events wake this session
-2. When the `Build PDF (PR)` check completes successfully, notify the user and link them to the draft release at `github.com/mjdwitt/resume/releases` (tagged `draft-{PR_NUMBER}-{DATE}`)
+2. When the `Build PDF (PR)` check completes successfully, notify the user and link them to the draft release at `github.com/mjdwitt/resume/releases` (tagged `draft-{PR_NUMBER}`)
 3. If the check fails, diagnose from the job logs and push a fix
 
 ## Build
