@@ -16,17 +16,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compile with XeLaTeX and generate SVG
+      - name: Compile with XeLaTeX and export XDV
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv_3.tex
           latexmk_use_xelatex: true
-          post_compile: |
-            xelatex -no-pdf -interaction=nonstopmode cv_3.tex
-            dvisvgm --font-format=woff2 --bbox=a4 cv_3.xdv -o resume.svg
+          post_compile: xelatex -no-pdf -interaction=nonstopmode cv_3.tex
 
-      - name: Add white background to SVG
+      - name: Convert XDV to SVG
         run: |
+          sudo apt-get install -y --no-install-recommends texlive-extra-utils
+          dvisvgm --font-format=woff2 --bbox=a4 cv_3.xdv -o resume.svg
           python3 -c "
           import re
           c = open('resume.svg').read()
