@@ -24,7 +24,7 @@ jobs:
 
       - name: Convert XDV to SVG
         run: |
-          sudo apt-get install -y --no-install-recommends texlive-extra-utils
+          sudo apt-get install -y --no-install-recommends dvisvgm
           dvisvgm --font-format=woff2 --bbox=a4 cv_3.xdv -o resume.svg
           python3 -c "
           import re
