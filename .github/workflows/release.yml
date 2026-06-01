@@ -30,7 +30,10 @@ jobs:
           python3 -c "
           import re
           c = open('resume.svg').read()
-          c = re.sub(r'(<svg[^>]*>)', r'\1\n<rect width=\"100%\" height=\"100%\" fill=\"white\"/>', c, count=1)
+          vb = re.search(r\"viewBox='([^']+)'\", c) or re.search(r'viewBox=\"([^\"]+)\"', c)
+          x, y = vb.group(1).split()[:2] if vb else ('0', '0')
+          rect = f'<rect x=\"{x}\" y=\"{y}\" width=\"100%\" height=\"100%\" fill=\"white\"/>'
+          c = re.sub(r'(<svg\b[^>]*>)', r'\1\n' + rect, c, count=1)
           open('resume.svg', 'w').write(c)
           "
 
