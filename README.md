@@ -1,1 +1,1 @@
-<!-- rendered resume — updated automatically by CI -->
+<img src="resume.svg" width="100%">
