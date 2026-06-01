@@ -3,5 +3,4 @@
 *.out
 /*.pdf
 layouts/
-*.orig
-/layouts/
+*.bak
