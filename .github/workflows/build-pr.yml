@@ -62,4 +62,4 @@ jobs:
           printf '<img src="resume.svg" width="100%%">\n' > README.md
           git add resume.svg README.md
           git diff --cached --quiet || git commit -m "Update resume preview [skip ci]"
-          git push origin HEAD:${{ github.head_ref }}
+          git push origin HEAD:${{ github.head_ref }} --force
