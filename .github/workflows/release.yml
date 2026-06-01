@@ -16,11 +16,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compile with XeLaTeX
+      - name: Compile with XeLaTeX and generate SVG
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv_3.tex
           latexmk_use_xelatex: true
+          post_compile: |
+            xelatex -no-pdf -interaction=nonstopmode cv_3.tex
+            dvisvgm --font-format=woff2 --bbox=a4 cv_3.xdv -o resume.svg
+
+      - name: Add white background to SVG
+        run: |
+          python3 -c "
+          import re
+          c = open('resume.svg').read()
+          c = re.sub(r'(<svg[^>]*>)', r'\1\n<rect width=\"100%\" height=\"100%\" fill=\"white\"/>', c, count=1)
+          open('resume.svg', 'w').write(c)
+          "
 
       - name: Publish release
         env:
@@ -30,7 +42,16 @@ jobs:
           TAG=$(date +%Y-%m-%d)
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" resume.pdf \
+          gh release create "$TAG" resume.pdf resume.svg \
             --title "Resume $TAG" \
             --notes "Built from $(git rev-parse --short HEAD)" \
             --latest
+
+      - name: Commit README and SVG to main
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          printf '<img src="resume.svg" width="100%%">\n' > README.md
+          git add resume.svg README.md
+          git diff --cached --quiet || git commit -m "Update resume preview [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
