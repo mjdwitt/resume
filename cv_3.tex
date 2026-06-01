@@ -73,7 +73,14 @@
 {DigitalOcean}
 {Senior Software Engineer}
 {
-Building hypervisor management systems for DigitalOcean's cloud compute product stack using Go-lang.
+Core maintainer of a Go hypervisor daemon and a VM location proxy service, managing the full VM lifecycle across tens of thousands of VMs in 12--15 datacenters.
+\begin{itemize}
+    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating across compute, storage, network, and kernel teams. Addresses rapid NVMe cost inflation (\textasciitilde\$20k\textrightarrow\$55k/server); GA mid-2026.
+    \item \textbf{Designed VM rehydration}, cutting hypervisor crash recovery from 2+ hours to under 5 minutes and enabling 99.9\% Droplet uptime guarantees. Designed novel distributed synchronization to prevent split-brain during crash recovery.
+    \item \textbf{Modernized VM migration event handling} (live, offline, resize, rehydration), replacing legacy Perl implementations with atomic, idempotent Go, becoming the team's primary domain expert in this area.
+    \item \textbf{Eliminated data-loss race conditions} in the VM location proxy's request routing layer, preventing several potential incidents per month.
+    \item Formally mentored a junior engineer to senior promotion.
+\end{itemize}
 }
 
 \workposition{Mar 2020 -- Sept 2021}
@@ -81,7 +88,7 @@ Building hypervisor management systems for DigitalOcean's cloud compute product 
 {Fathom Health}
 {Senior Software Engineer}
 {
-Built infrastructure and data heuristics for a data pipeline that translates unstructured doctors notes into billable insurance diagnostic and procedure codes. Oversaw design of testing approaches and infrastructure automation.
+Owned data pipeline and heuristics infrastructure supporting in-house NLP model training and deployment for autonomous medical coding — translating clinical notes to billable ICD codes at scale.
 }
 
 \workposition{Feb 2019 -- Dec 2019}
@@ -89,7 +96,7 @@ Built infrastructure and data heuristics for a data pipeline that translates uns
 {Dropbox}
 {Software Engineer}
 {
-Worked on desktop client team to help complete an extraction and rewrite of the client's synchronization engine. This rewrite involved extracting the old sync engine from decade-old python into a new, isolated unit written in Rust that enabled use of new operating system features in Windows and macOS.
+Owned Windows integration for a Rust rewrite of the desktop sync engine, connecting the new engine to a required OS-level file-syncing subsystem to keep Dropbox shippable on modern Windows.
 }
 
 \workposition{Feb 2015 -- Feb 2019}
@@ -97,10 +104,10 @@ Worked on desktop client team to help complete an extraction and rewrite of the 
 {Qumulo, Inc.}
 {Member of Technical Staff}
 {
-Qumulo builds a high-performance / high-reliability distributed, scale-out filesystem from scratch using C, Rust, and Python. In my time there, I
+Grew from new grad to mid-level contributor to a scale-out distributed filesystem product in C.
 \begin{itemize}
-    \item Worked with product and early customers to design and build Qumulo's first cloud product
-    \item Helped build an at-rest data protection system using erasure coding to reduce disk overhead and increase fault tolerance
+    \item Joined founding team that built Qumulo's first cloud deployment of its filesystem product
+    \item Contributed to erasure-coded at-rest data protection system, reducing disk overhead and increasing fault tolerance
 \end{itemize}
 }
 
@@ -149,28 +156,14 @@ Qumulo builds a high-performance / high-reliability distributed, scale-out files
 \bigskip
 
 %----------------------------------------------------------------------------------------
-%	OBJECTIVE
-%----------------------------------------------------------------------------------------
-
-\section{Objective}
-
-Fully remote software engineer seeking a highly collaborative team building distributed systems products.
-
-\bigskip
-
-%----------------------------------------------------------------------------------------
 %	SKILLS DESCRIPTION
 %----------------------------------------------------------------------------------------
 
 \section{Skills}
 
-\longformdescription{Languages}{rust, go, python, c}
+\longformdescription{Languages}{go, rust, python, c}
 
-\longformdescription{Platforms}{digitalocean, gcp, aws, k8s, linux}
-
-\longformdescription{Programming Tools}{git, gdb, vim, tmux, fish}
-
-\longformdescription{People Tools}{agile/scrum, pair programming}
+\longformdescription{Systems}{linux, qemu/libvirt, grpc, k8s, aws, gcp}
 
 \bigskip
 
@@ -203,18 +196,6 @@ Fully remote software engineer seeking a highly collaborative team building dist
 \bigskip
 
 %----------------------------------------------------------------------------------------
-
-\section{Interests}
-
-\begin{enumerate}[label={}]
-
-\item low-level programming
-\item distributed systems
-\item mentoring junior engineers
-\item pair programming
-
-\end{enumerate}
-
 
 %----------------------------------------------------------------------------------------
 
