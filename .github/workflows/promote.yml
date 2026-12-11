@@ -1,0 +1,85 @@
+name: Promote draft release
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promote-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote draft to permanent release
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/promote') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.issue.number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+    steps:
+      - name: Promote
+        run: |
+          set -euo pipefail
+
+          comment() { gh api "repos/$GH_REPO/issues/$PR/comments" --raw-field body="$1" > /dev/null || true; }
+          fail() { echo "::error::$1"; comment "Promote failed: $1"; exit 1; }
+          trap 'comment "Promote failed unexpectedly. See $RUN_URL"' ERR
+
+          HEAD_SHA=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.sha)
+          BRANCH=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.ref)
+          SLUG=$(printf '%s' "$BRANCH" | sed -E 's/[^A-Za-z0-9._-]+/-/g; s/^[-.]+//')
+          DATE=$(date -u +%Y-%m-%d)
+          TAG="${SLUG}-${DATE}"
+
+          RELEASE=$(gh api "repos/$GH_REPO/releases" --paginate --jq ".[] | select(.draft and .tag_name == \"draft-${PR}\")")
+          [ -n "$RELEASE" ] || fail "No draft release draft-${PR} yet. Wait for the Build PDF (PR) check to finish, then comment /promote again."
+
+          BUILT=$(jq -r .body <<< "$RELEASE" | grep -oE '[0-9a-f]{40}' | head -n 1 || true)
+          [ -n "$BUILT" ] || fail "Could not read the built commit from the draft release notes."
+
+          # The draft must match the branch: either the head itself, or the
+          # head is the CI's own README/SVG preview commit on top of the build.
+          OK=0
+          if [ "$BUILT" = "$HEAD_SHA" ]; then
+            OK=1
+          else
+            HEAD_JSON=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA")
+            AUTHOR=$(jq -r .commit.author.name <<< "$HEAD_JSON")
+            MSG=$(jq -r .commit.message <<< "$HEAD_JSON")
+            PARENT=$(jq -r .parents[0].sha <<< "$HEAD_JSON")
+            if [ "$AUTHOR" = "github-actions[bot]" ] && [[ "$MSG" == "Update resume preview"* ]]; then
+              PARENTS=$(gh api "repos/$GH_REPO/commits/$PARENT" --jq '.parents[].sha')
+              if grep -qx "$BUILT" <<< "$PARENTS"; then OK=1; fi
+            fi
+          fi
+          [ "$OK" = 1 ] || fail "The draft was built from ${BUILT:0:7} but the branch is now at ${HEAD_SHA:0:7}. Wait for the new build to finish, then comment /promote again."
+
+          mkdir out
+          for NAME in resume.pdf resume.svg; do
+            ID=$(jq -r --arg n "$NAME" '.assets[] | select(.name == $n) | .id' <<< "$RELEASE")
+            [ -n "$ID" ] || fail "The draft release has no $NAME asset."
+            DEST="out/resume-${SLUG}.${NAME##*.}"
+            gh api -H "Accept: application/octet-stream" "repos/$GH_REPO/releases/assets/$ID" > "$DEST"
+            [ -s "$DEST" ] || fail "Downloaded $NAME was empty."
+          done
+
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" out/* \
+            --target "$BUILT" \
+            --title "Resume ($BRANCH) $DATE" \
+            --notes "Promoted from PR #${PR}. Built from ${BUILT}." \
+            --latest=false
+
+          URL=$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq .html_url)
+          comment "Promoted to **${TAG}**: ${URL}"
