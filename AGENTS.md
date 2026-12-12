@@ -9,7 +9,7 @@ After pushing commits to a PR or opening a new one:
 
 ## Promoting a draft
 
-Comment `/promote` on a PR (as owner/member/collaborator) to turn its `draft-{PR_NUMBER}` into a permanent, non-latest release tagged `{branch-slug}-{YYYY-MM-DD}` with `resume-{branch-slug}.pdf` and `.svg`. It publishes the reviewed draft's assets without rebuilding, refuses if the branch has moved since that build, and replaces a same-day promotion. Unpromoted drafts are overwritten on each push and deleted when the PR closes.
+Comment `/promote` on a PR (as owner/member/collaborator), or run the "Promote draft release" workflow manually with the PR number, to turn its `draft-{PR_NUMBER}` into a permanent, non-latest release tagged `{branch-slug}-{YYYY-MM-DD}` with `resume-{branch-slug}.pdf` and `.svg`. It publishes the reviewed draft's assets without rebuilding, refuses if the branch has moved since that build, and replaces a same-day promotion. Unpromoted drafts are overwritten on each push and deleted when the PR closes.
 
 ## Build
 

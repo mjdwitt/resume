@@ -3,28 +3,35 @@ name: Promote draft release
 on:
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number whose draft release to promote
+        required: true
+        type: number
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: promote-${{ github.event.issue.number }}
+  group: promote-${{ github.event.issue.number || inputs.pr }}
   cancel-in-progress: false
 
 jobs:
   promote:
     name: Promote draft to permanent release
     if: >-
-      github.event.issue.pull_request &&
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/promote') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
 
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      PR: ${{ github.event.issue.number }}
+      PR: ${{ github.event.issue.number || inputs.pr }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
     steps:
