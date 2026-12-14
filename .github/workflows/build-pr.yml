@@ -6,6 +6,11 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: build-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -60,11 +65,43 @@ jobs:
             --draft
 
       - name: Commit README and SVG to PR branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BUILT_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
           printf '<img src="resume.svg" width="100%%">\n' > README.md
           git add resume.svg README.md
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then
+            echo "PREVIEW_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
+            exit 0
+          fi
           git commit -m "Update resume preview [skip ci]"
-          git push origin HEAD:${{ github.head_ref }} --force
+          # Only overwrite the branch if it is still at the commit we built;
+          # a newer push wins and will trigger its own build.
+          git push origin "HEAD:refs/heads/$BRANCH" \
+            --force-with-lease="refs/heads/$BRANCH:$BUILT_SHA"
+          echo "PREVIEW_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Embed preview in PR description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$REPO/pulls/$PR" --jq '.body // ""' > body.md
+          python3 - <<'PY'
+          import os, re
+          start, end = "<!-- resume-preview:start -->", "<!-- resume-preview:end -->"
+          url = f"https://raw.githubusercontent.com/{os.environ['REPO']}/{os.environ['PREVIEW_SHA']}/resume.svg"
+          block = f'{start}\n<img src="{url}" width="100%">\n{end}'
+          body = open("body.md").read()
+          pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+          if pat.search(body):
+              body = pat.sub(lambda _: block, body, count=1)
+          else:
+              body = body.rstrip() + "\n\n" + block + "\n"
+          open("body.md", "w").write(body)
+          PY
+          gh api -X PATCH "repos/$REPO/pulls/$PR" -F body=@body.md --silent
