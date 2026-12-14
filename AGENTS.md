@@ -9,7 +9,7 @@ After pushing commits to a PR or opening a new one:
 
 Each successful build also embeds the rendered resume in the PR description, inside a bot-managed `resume-preview` HTML-comment block. Don't write those marker strings in the description yourself.
 
-Builds run one at a time per PR: a newer push cancels the build still in progress.
+Builds run one at a time per PR: a newer push cancels the build still in progress, so only the latest commit gets a draft release.
 
 ## Promoting a draft
 
