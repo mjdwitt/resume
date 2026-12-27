@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened]
 
 permissions:
+  checks: write
   contents: write
   pull-requests: write
 
@@ -77,7 +78,10 @@ jobs:
             echo "PREVIEW_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
             exit 0
           fi
-          git commit -m "Update resume preview [skip ci]"
+          # Pushes made with GITHUB_TOKEN don't start workflows, so no skip-ci
+          # tag is needed. Adding one would also suppress the PR's close event
+          # (draft cleanup) and, via the squash message, the release build.
+          git commit -m "Update resume preview"
           # Only overwrite the branch if it is still at the commit we built;
           # a newer push wins and will trigger its own build.
           git push origin "HEAD:refs/heads/$BRANCH" \
@@ -105,3 +109,23 @@ jobs:
           open("body.md", "w").write(body)
           PY
           gh api -X PATCH "repos/$REPO/pulls/$PR" -F body=@body.md --silent
+
+      # The preview commit gets no build of its own, so without this the PR head
+      # would lack the required check and could not be merged. Runs last, so it
+      # only reports success when every step above passed.
+      - name: Report the check on the preview commit
+        if: env.PREVIEW_SHA != github.event.pull_request.head.sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUILT_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api -X POST "repos/$REPO/check-runs" --silent \
+            -f name="Compile resume PDF" \
+            -f head_sha="$PREVIEW_SHA" \
+            -f status=completed \
+            -f conclusion=success \
+            -f details_url="$RUN_URL" \
+            -f "output[title]=Built from ${BUILT_SHA:0:7}" \
+            -f "output[summary]=Preview-only commit on top of ${BUILT_SHA}, which built successfully."
