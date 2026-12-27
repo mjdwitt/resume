@@ -13,6 +13,8 @@ Builds run one at a time per PR: a newer push cancels the build still in progres
 
 ## Promoting a draft
 
+Tailored resumes live on long-lived `variant/<name>` branches. Only those can be promoted, and they are never merged into main (the "Not a variant branch" check fails on them).
+
 Comment `/promote` on a PR (as owner/member/collaborator), or run the "Promote draft release" workflow manually with the PR number, to turn its `draft-{PR_NUMBER}` into a permanent, non-latest release tagged `{branch-slug}-{YYYY-MM-DD}` with `resume-{branch-slug}.pdf` and `.svg`. It publishes the reviewed draft's assets without rebuilding, refuses if the branch has moved since that build, and replaces a same-day promotion. Unpromoted drafts are overwritten on each push and deleted when the PR closes.
 
 ## Build

@@ -45,6 +45,7 @@ jobs:
 
           HEAD_SHA=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.sha)
           BRANCH=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.ref)
+          [[ "$BRANCH" == variant/* ]] || fail "Only variant/ branches can be promoted; this one is ${BRANCH}."
           SLUG=$(printf '%s' "$BRANCH" | sed -E 's/[^A-Za-z0-9._-]+/-/g; s/^[-.]+//')
           DATE=$(date -u +%Y-%m-%d)
           TAG="${SLUG}-${DATE}"

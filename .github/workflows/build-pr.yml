@@ -14,6 +14,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Required check on main: variant/ branches are promoted, never merged.
+  guard:
+    name: Not a variant branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Refuse to merge variant branches
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$BRANCH" == variant/* ]]; then
+            echo "::error::$BRANCH is a resume variant. Promote it instead of merging it into main."
+            exit 1
+          fi
+
   build:
     name: Compile resume PDF
     runs-on: ubuntu-latest
@@ -130,3 +145,17 @@ jobs:
             -f details_url="$RUN_URL" \
             -f "output[title]=Built from ${BUILT_SHA:0:7}" \
             -f "output[summary]=Preview-only commit on top of ${BUILT_SHA}, which built successfully."
+
+      # Same for the other required check. Variant branches get none here, which
+      # keeps them unmergeable.
+      - name: Report the variant guard on the preview commit
+        if: env.PREVIEW_SHA != github.event.pull_request.head.sha && !startsWith(github.head_ref, 'variant/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api -X POST "repos/$REPO/check-runs" --silent \
+            -f name="Not a variant branch" \
+            -f head_sha="$PREVIEW_SHA" \
+            -f status=completed \
+            -f conclusion=success
