@@ -65,7 +65,7 @@
 {
 Core maintainer of a Go hypervisor daemon and a VM location proxy service, managing the full VM lifecycle across tens of thousands of VMs in 12--15 datacenters.
 \begin{itemize}
-    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating across compute, storage, network, and kernel teams. Addresses rapid NVMe cost inflation (\textasciitilde\$20k\textrightarrow\$55k/server); GA mid-2026.
+    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating across compute, storage, network, and kernel teams. Addresses rapid NVMe cost inflation (\textasciitilde\$20k\textrightarrow\$55k/server); reached GA in August 2026.
     \item \textbf{Designed VM rehydration}, cutting hypervisor crash recovery from 2+ hours to under 5 minutes and enabling 99.9\% Droplet uptime guarantees. Designed novel distributed synchronization to prevent split-brain during crash recovery.
     \item \textbf{Modernized VM migration event handling} (live, offline, resize, rehydration), replacing legacy Perl implementations with atomic, idempotent Go, becoming the team's primary domain expert in this area.
     \item \textbf{Eliminated data-loss race conditions} in the VM location proxy's request routing layer, preventing several potential incidents per month.
