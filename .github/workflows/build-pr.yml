@@ -78,9 +78,10 @@ jobs:
             echo "PREVIEW_SHA=$BUILT_SHA" >> "$GITHUB_ENV"
             exit 0
           fi
-          # Pushes made with GITHUB_TOKEN don't start workflows, so no skip-ci
-          # tag is needed. Adding one would also suppress the PR's close event
-          # (draft cleanup) and, via the squash message, the release build.
+          # Don't tag this commit to skip CI: that also suppresses the PR's close
+          # event (draft cleanup) and, via the squash message, the release build.
+          # GitHub holds the run this push creates for approval, so it can't loop;
+          # it can be ignored.
           git commit -m "Update resume preview"
           # Only overwrite the branch if it is still at the commit we built;
           # a newer push wins and will trigger its own build.
