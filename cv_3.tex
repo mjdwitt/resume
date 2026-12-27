@@ -65,11 +65,11 @@
 {
 Core maintainer of the Go services that control the full VM lifecycle, a hypervisor daemon and a VM location proxy, for tens of thousands of VMs in 12--15 datacenters.
 \begin{itemize}
-    \item \textbf{Designed VM rehydration}, cutting hypervisor crash recovery from 2+ hours to under 5 minutes and enabling 99.9\% Droplet uptime guarantees. Designed novel distributed synchronization to prevent split-brain during crash recovery.
-    \item \textbf{Eliminated data-loss race conditions} in the VM location proxy's request routing layer, preventing several potential incidents per month.
-    \item \textbf{Modernized VM migration event handling} (live, offline, resize, rehydration), replacing legacy Perl implementations with atomic, idempotent Go, becoming the team's primary domain expert in this area.
-    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating across compute, storage, network, and kernel teams. Addresses rapid NVMe cost inflation (\textasciitilde\$20k\textrightarrow\$55k/server); reached GA in August 2026.
-    \item Build and maintain my own \textbf{Rust} tooling for day-to-day engineering work.
+    \item \textbf{Designed VM rehydration}, cutting host crash recovery from 2+ hours to under 5 minutes, enabling 99.9\% uptime guarantees. New distributed synchronization prevents split-brain.
+    \item \textbf{Eliminated data-loss race conditions} in VM location proxy routing, preventing several potential incidents per month.
+    \item \textbf{Modernized VM migration event handling} (live, offline, resize, rehydration), replacing legacy Perl with atomic, idempotent Go. Primary domain expert on the team.
+    \item \textbf{Led remote bootdisk initiative} decoupling VM compute from local NVMe storage, coordinating compute, storage, network, and kernel teams through GA in August 2026.
+    \item Build and maintain my own \textbf{Rust} tooling for daily work.
     \item Formally mentored a junior engineer to senior promotion.
 \end{itemize}
 }
@@ -79,11 +79,7 @@ Core maintainer of the Go services that control the full VM lifecycle, a hypervi
 {Fathom Health}
 {Senior Software Engineer}
 {
-Owned data pipeline and heuristics infrastructure supporting in-house NLP model training and deployment for autonomous medical coding — translating clinical notes to billable ICD codes at scale.
-\begin{itemize}
-    \item \textbf{Kept Airflow ETL and model inference running on Kubernetes} in GCP, debugging cluster and pipeline failures in production
-    \item Worked under HIPAA constraints, with separate environments for protected and non-protected data
-\end{itemize}
+Owned data pipeline and heuristics infrastructure for in-house NLP models translating clinical notes to billable ICD codes at scale. \textbf{Kept Airflow ETL and model inference running on Kubernetes} in GCP, debugging cluster and pipeline failures under HIPAA constraints.
 }
 
 \workposition{Feb 2019 -- Dec 2019}
@@ -91,7 +87,7 @@ Owned data pipeline and heuristics infrastructure supporting in-house NLP model 
 {Dropbox}
 {Software Engineer}
 {
-Owned Windows integration for a \textbf{Rust rewrite of the desktop sync engine}, connecting the new engine to a required OS-level file-syncing subsystem to keep Dropbox shippable on modern Windows.
+Owned Windows integration for a \textbf{Rust rewrite of the desktop sync engine}, connecting it to an OS-level file-syncing subsystem.
 }
 
 \workposition{Feb 2015 -- Feb 2019}
@@ -101,7 +97,7 @@ Owned Windows integration for a \textbf{Rust rewrite of the desktop sync engine}
 {
 Grew from new grad to mid-level contributor to a scale-out distributed filesystem product in C.
 \begin{itemize}
-    \item \textbf{Joined founding team for Qumulo's first cloud deployment}, repackaging a hardware-based filesystem image as AWS AMIs and building the EBS, networking, and setup automation to run it
+    \item \textbf{Joined founding team for Qumulo's first cloud deployment}, turning a hardware-based filesystem image into AMIs with EBS, networking, and setup automation on AWS
     \item Contributed to erasure-coded at-rest data protection system, reducing disk overhead and increasing fault tolerance
 \end{itemize}
 }
@@ -148,7 +144,7 @@ Senior software engineer with a decade of experience in distributed systems, fro
 
 \longformdescription{Languages}{go, rust, python, c}
 
-\longformdescription{Systems}{linux, k8s, aws, gcp, grpc, airflow, qemu/libvirt}
+\longformdescription{Systems}{linux, k8s, aws, gcp, grpc, airflow, qemu}
 
 \bigskip
 
